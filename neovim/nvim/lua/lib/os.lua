@@ -9,6 +9,7 @@ local is_mac = sys == "Darwin"
 local is_linux = sys == "Linux"
 local is_windows = sys:match("Windows") ~= nil
 local is_wsl = is_linux and release:match("Microsoft") ~= nil
+local omarchy_current = (vim.uv or vim.loop).os_homedir() .. "/.local/state/omarchy/current"
 
 function M.name()
     return sys
@@ -28,6 +29,10 @@ end
 
 function M.isWSL()
     return is_wsl
+end
+
+function M.isOmarchy()
+    return is_linux and (vim.uv or vim.loop).fs_stat(omarchy_current) ~= nil
 end
 
 return M
