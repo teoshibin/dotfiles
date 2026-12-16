@@ -1,0 +1,25 @@
+[init]
+	defaultBranch = main
+[pull]
+	rebase = true            # Rebase (instead of merge) on pull
+[push]
+	autoSetupRemote = true   # Automatically set upstream branch on push
+[diff]
+	algorithm = histogram    # Clearer diffs on moved/edited lines
+	colorMoved = plain       # Highlight moved blocks in diffs
+	mnemonicPrefix = true    # More intuitive refs in diff output
+[commit]
+	verbose = true           # Include diff in commit message editor
+[column]
+	ui = auto                # Output in columns when possible
+[branch]
+	sort = -committerdate    # Most recently used branches first
+[tag]
+	sort = -version:refname  # Sort version tags numerically
+[rerere]
+	enabled = true           # Remember and reuse conflict resolutions
+	autoupdate = true
+[alias]
+	lg = log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(bold green)(%ar)%C(reset) %C(white)%s%C(reset) %C(dim white)- %an%C(reset)%C(auto)%d%C(reset)' --all
+[include]
+	path = config.local
