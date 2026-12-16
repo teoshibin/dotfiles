@@ -21,24 +21,24 @@ chezmoi re-add ~/.config/nvim
 
 ## Layout
 
-**Legend:** 🐧 Linux · 🍎 macOS · 🪟 Windows · 🖥️ Omarchy · 💻 ThinkPad · 💼 Work
+**Legend:** <img src="https://cdn.simpleicons.org/linux/FCC624" width="16" height="16" alt="Linux" title="Linux"> Linux · <img src="https://cdn.simpleicons.org/apple/999999" width="16" height="16" alt="macOS" title="macOS"> macOS · <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows11/windows11-original.svg" width="16" height="16" alt="Windows" title="Windows"> Windows · <img src="https://cdn.simpleicons.org/hyprland/58E1FF" width="16" height="16" alt="Omarchy" title="Omarchy"> Omarchy · <img src="https://cdn.simpleicons.org/lenovo/E2231A" width="16" height="16" alt="ThinkPad" title="ThinkPad"> ThinkPad · <img src="https://img.shields.io/badge/work-555?style=flat-square" height="16" alt="Work" title="Work"> Work
 
 | Source Path | Target Path | Scope |
 |---|---|---|
-| dot_config/nvim/ | ~/.config/nvim/ | 🐧 🍎 🪟 💼 |
-| dot_ideavimrc.tmpl | ~/.ideavimrc | 🐧 🍎 🪟 💼 |
-| dot_vsvimrc | ~/.vsvimrc | 🪟 💼 |
-| dot_config/wezterm/ | ~/.config/wezterm/ | 🐧 🍎 🪟 |
-| dot_config/starship.toml | ~/.config/starship.toml | 🐧 🍎 🪟 |
-| dot_config/zed/ | ~/.config/zed/ | 🐧 🍎 🪟 |
-| dot_config/aerospace/ | ~/.config/aerospace/ | 🍎 |
-| dot_glzr/ | ~/.glzr/ | 🪟 |
-| dot_config/hypr/ | ~/.config/hypr/ | 🐧 🖥️ |
-| dot_config/hypr/private_monitors.lua | ~/.config/hypr/monitors.lua | 🐧 🖥️ 💻 |
-| dot_config/omarchy/ | ~/.config/omarchy/ | 🐧 🖥️ |
-| dot_config/xdg-terminals.list | ~/.config/xdg-terminals.list | 🐧 🖥️ |
-| dot_local/bin/executable_ovim | ~/.local/bin/ovim | 🐧 🖥️ |
-| dot_local/share/applications/org.wezfurlong.wezterm.desktop | ~/.local/share/applications/org.wezfurlong.wezterm.desktop | 🐧 🖥️ |
+| dot_config/nvim/ | ~/.config/nvim/ | <img src="https://cdn.simpleicons.org/linux/FCC624" width="16" height="16" alt="Linux" title="Linux"> <img src="https://cdn.simpleicons.org/apple/999999" width="16" height="16" alt="macOS" title="macOS"> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows11/windows11-original.svg" width="16" height="16" alt="Windows" title="Windows"> <img src="https://img.shields.io/badge/work-555?style=flat-square" height="16" alt="Work" title="Work"> |
+| dot_ideavimrc.tmpl | ~/.ideavimrc | <img src="https://cdn.simpleicons.org/linux/FCC624" width="16" height="16" alt="Linux" title="Linux"> <img src="https://cdn.simpleicons.org/apple/999999" width="16" height="16" alt="macOS" title="macOS"> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows11/windows11-original.svg" width="16" height="16" alt="Windows" title="Windows"> <img src="https://img.shields.io/badge/work-555?style=flat-square" height="16" alt="Work" title="Work"> |
+| dot_vsvimrc | ~/.vsvimrc | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows11/windows11-original.svg" width="16" height="16" alt="Windows" title="Windows"> <img src="https://img.shields.io/badge/work-555?style=flat-square" height="16" alt="Work" title="Work"> |
+| dot_config/wezterm/ | ~/.config/wezterm/ | <img src="https://cdn.simpleicons.org/linux/FCC624" width="16" height="16" alt="Linux" title="Linux"> <img src="https://cdn.simpleicons.org/apple/999999" width="16" height="16" alt="macOS" title="macOS"> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows11/windows11-original.svg" width="16" height="16" alt="Windows" title="Windows"> |
+| dot_config/starship.toml | ~/.config/starship.toml | <img src="https://cdn.simpleicons.org/linux/FCC624" width="16" height="16" alt="Linux" title="Linux"> <img src="https://cdn.simpleicons.org/apple/999999" width="16" height="16" alt="macOS" title="macOS"> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows11/windows11-original.svg" width="16" height="16" alt="Windows" title="Windows"> |
+| dot_config/zed/ | ~/.config/zed/ | <img src="https://cdn.simpleicons.org/linux/FCC624" width="16" height="16" alt="Linux" title="Linux"> <img src="https://cdn.simpleicons.org/apple/999999" width="16" height="16" alt="macOS" title="macOS"> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows11/windows11-original.svg" width="16" height="16" alt="Windows" title="Windows"> |
+| dot_config/aerospace/ | ~/.config/aerospace/ | <img src="https://cdn.simpleicons.org/apple/999999" width="16" height="16" alt="macOS" title="macOS"> |
+| dot_glzr/ | ~/.glzr/ | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows11/windows11-original.svg" width="16" height="16" alt="Windows" title="Windows"> |
+| dot_config/hypr/ | ~/.config/hypr/ | <img src="https://cdn.simpleicons.org/linux/FCC624" width="16" height="16" alt="Linux" title="Linux"> <img src="https://cdn.simpleicons.org/hyprland/58E1FF" width="16" height="16" alt="Omarchy" title="Omarchy"> |
+| dot_config/hypr/private_monitors.lua | ~/.config/hypr/monitors.lua | <img src="https://cdn.simpleicons.org/linux/FCC624" width="16" height="16" alt="Linux" title="Linux"> <img src="https://cdn.simpleicons.org/hyprland/58E1FF" width="16" height="16" alt="Omarchy" title="Omarchy"> <img src="https://cdn.simpleicons.org/lenovo/E2231A" width="16" height="16" alt="ThinkPad" title="ThinkPad"> |
+| dot_config/omarchy/ | ~/.config/omarchy/ | <img src="https://cdn.simpleicons.org/linux/FCC624" width="16" height="16" alt="Linux" title="Linux"> <img src="https://cdn.simpleicons.org/hyprland/58E1FF" width="16" height="16" alt="Omarchy" title="Omarchy"> |
+| dot_config/xdg-terminals.list | ~/.config/xdg-terminals.list | <img src="https://cdn.simpleicons.org/linux/FCC624" width="16" height="16" alt="Linux" title="Linux"> <img src="https://cdn.simpleicons.org/hyprland/58E1FF" width="16" height="16" alt="Omarchy" title="Omarchy"> |
+| dot_local/bin/executable_ovim | ~/.local/bin/ovim | <img src="https://cdn.simpleicons.org/linux/FCC624" width="16" height="16" alt="Linux" title="Linux"> <img src="https://cdn.simpleicons.org/hyprland/58E1FF" width="16" height="16" alt="Omarchy" title="Omarchy"> |
+| dot_local/share/applications/org.wezfurlong.wezterm.desktop | ~/.local/share/applications/org.wezfurlong.wezterm.desktop | <img src="https://cdn.simpleicons.org/linux/FCC624" width="16" height="16" alt="Linux" title="Linux"> <img src="https://cdn.simpleicons.org/hyprland/58E1FF" width="16" height="16" alt="Omarchy" title="Omarchy"> |
 
 ## Repository Structure
 
@@ -61,7 +61,7 @@ Machine-local flags are prompted once on `chezmoi init` (via `.chezmoi.toml.tmpl
 |---|---|---|
 | `profile` | `personal` (default), `work` | `personal` applies all configs for the current OS; `work` limits deployment to editor configs (Neovim, IdeaVim, and VsVim on Windows). |
 | `omarchyDesktop` | `false` (default), `true` | Prompted only on Linux with `personal`. Enables Hyprland, Omarchy shell/settings, `ovim`, and WezTerm desktop integration. |
-| `thinkpadDisplay` | `false` (default), `true` | Prompted only when `omarchyDesktop` is enabled. Enables `~/.config/hypr/monitors.lua`. |
+| `thinkpadDisplay` | `false` (default), `true` | Prompted only when `omarchyDesktop` is enabled. Enables `~/.config/hypr/monitors.lua` for this ThinkPad panel's resolution, scale, and VRR. |
 
 ## Omarchy Plugins
 
