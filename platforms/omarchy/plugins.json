@@ -1,5 +1,5 @@
 {
-  "purpose": "Installed Omarchy plugin inventory. Managed via scripts/sync-omarchy-plugins.sh.",
+  "purpose": "Installed Omarchy plugin inventory. Managed via platforms/omarchy/sync-plugins.sh.",
   "plugins": [
     {
       "id": "bobbynicholas.omaland",

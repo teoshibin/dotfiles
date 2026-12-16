@@ -2,18 +2,17 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
 PLUGINS_DIR="${OMARCHY_PLUGINS_DIR:-$HOME/.config/omarchy/plugins}"
-INVENTORY_FILE="${OMARCHY_PLUGINS_INVENTORY:-$REPO_ROOT/inventory/omarchy-plugins.json}"
+INVENTORY_FILE="${OMARCHY_PLUGINS_INVENTORY:-$SCRIPT_DIR/plugins.json}"
 
 usage() {
   cat <<EOF
 Usage: $(basename "$0") <snapshot|install> [--plugins-dir DIR] [--inventory FILE]
 
 Subcommands:
-  snapshot   Scan Omarchy plugins directory and refresh inventory/omarchy-plugins.json
-  install    Install missing plugins from inventory/omarchy-plugins.json into the plugins directory
+  snapshot   Scan Omarchy plugins directory and refresh platforms/omarchy/plugins.json
+  install    Install missing plugins from platforms/omarchy/plugins.json into the plugins directory
 EOF
 }
 
@@ -88,7 +87,7 @@ for name in sorted(os.listdir(plugins_dir)):
         })
 
 payload = {
-    "purpose": "Installed Omarchy plugin inventory. Managed via scripts/sync-omarchy-plugins.sh.",
+    "purpose": "Installed Omarchy plugin inventory. Managed via platforms/omarchy/sync-plugins.sh.",
     "plugins": plugins,
 }
 

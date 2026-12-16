@@ -1,16 +1,4 @@
 {{- $omarchy := and (eq .chezmoi.os "linux") (not (empty (stat "/usr/share/omarchy"))) -}}
-README.md
-.gitignore
-assets
-assets/**
-tests
-tests/**
-archive
-archive/**
-inventory
-inventory/**
-scripts
-scripts/**
 {{ if not $omarchy }}
 .config/hypr
 .config/hypr/**
