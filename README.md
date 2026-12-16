@@ -21,7 +21,7 @@ chezmoi re-add ~/.config/nvim
 
 ## Layout
 
-**Legend:** <img src="https://cdn.simpleicons.org/linux/FCC624" width="16" height="16" alt="Linux" title="Linux"> Linux · <img src="https://cdn.simpleicons.org/apple/999999" width="16" height="16" alt="macOS" title="macOS"> macOS · <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows11/windows11-original.svg" width="16" height="16" alt="Windows" title="Windows"> Windows · <img src="assets/omarchy.png" height="16" alt="Omarchy" title="Omarchy"> Omarchy
+**Legend:** <img src="https://cdn.simpleicons.org/linux/FCC624" width="16" height="16" alt="Linux" title="Linux"> Linux · <img src="https://cdn.simpleicons.org/apple/999999" width="16" height="16" alt="macOS" title="macOS"> macOS · <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows11/windows11-original.svg" width="16" height="16" alt="Windows" title="Windows"> Windows · <img src="assets/omarchy.svg" width="16" height="16" alt="Omarchy" title="Omarchy"> Omarchy
 
 | Source Path | Target Path | Scope |
 |---|---|---|
@@ -33,11 +33,11 @@ chezmoi re-add ~/.config/nvim
 | dot_config/zed/ | ~/.config/zed/ | <img src="https://cdn.simpleicons.org/linux/FCC624" width="16" height="16" alt="Linux" title="Linux"> <img src="https://cdn.simpleicons.org/apple/999999" width="16" height="16" alt="macOS" title="macOS"> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows11/windows11-original.svg" width="16" height="16" alt="Windows" title="Windows"> |
 | dot_config/aerospace/ | ~/.config/aerospace/ | <img src="https://cdn.simpleicons.org/apple/999999" width="16" height="16" alt="macOS" title="macOS"> |
 | dot_glzr/ | ~/.glzr/ | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows11/windows11-original.svg" width="16" height="16" alt="Windows" title="Windows"> |
-| dot_config/hypr/ | ~/.config/hypr/ | <img src="https://cdn.simpleicons.org/linux/FCC624" width="16" height="16" alt="Linux" title="Linux"> <img src="assets/omarchy.png" height="16" alt="Omarchy" title="Omarchy"> |
-| dot_config/omarchy/ | ~/.config/omarchy/ | <img src="https://cdn.simpleicons.org/linux/FCC624" width="16" height="16" alt="Linux" title="Linux"> <img src="assets/omarchy.png" height="16" alt="Omarchy" title="Omarchy"> |
-| dot_config/xdg-terminals.list | ~/.config/xdg-terminals.list | <img src="https://cdn.simpleicons.org/linux/FCC624" width="16" height="16" alt="Linux" title="Linux"> <img src="assets/omarchy.png" height="16" alt="Omarchy" title="Omarchy"> |
-| dot_local/bin/executable_ovim | ~/.local/bin/ovim | <img src="https://cdn.simpleicons.org/linux/FCC624" width="16" height="16" alt="Linux" title="Linux"> <img src="assets/omarchy.png" height="16" alt="Omarchy" title="Omarchy"> |
-| dot_local/share/applications/org.wezfurlong.wezterm.desktop | ~/.local/share/applications/org.wezfurlong.wezterm.desktop | <img src="https://cdn.simpleicons.org/linux/FCC624" width="16" height="16" alt="Linux" title="Linux"> <img src="assets/omarchy.png" height="16" alt="Omarchy" title="Omarchy"> |
+| dot_config/hypr/ | ~/.config/hypr/ | <img src="https://cdn.simpleicons.org/linux/FCC624" width="16" height="16" alt="Linux" title="Linux"> <img src="assets/omarchy.svg" width="16" height="16" alt="Omarchy" title="Omarchy"> |
+| dot_config/omarchy/ | ~/.config/omarchy/ | <img src="https://cdn.simpleicons.org/linux/FCC624" width="16" height="16" alt="Linux" title="Linux"> <img src="assets/omarchy.svg" width="16" height="16" alt="Omarchy" title="Omarchy"> |
+| dot_config/xdg-terminals.list | ~/.config/xdg-terminals.list | <img src="https://cdn.simpleicons.org/linux/FCC624" width="16" height="16" alt="Linux" title="Linux"> <img src="assets/omarchy.svg" width="16" height="16" alt="Omarchy" title="Omarchy"> |
+| dot_local/bin/executable_ovim | ~/.local/bin/ovim | <img src="https://cdn.simpleicons.org/linux/FCC624" width="16" height="16" alt="Linux" title="Linux"> <img src="assets/omarchy.svg" width="16" height="16" alt="Omarchy" title="Omarchy"> |
+| dot_local/share/applications/org.wezfurlong.wezterm.desktop | ~/.local/share/applications/org.wezfurlong.wezterm.desktop | <img src="https://cdn.simpleicons.org/linux/FCC624" width="16" height="16" alt="Linux" title="Linux"> <img src="assets/omarchy.svg" width="16" height="16" alt="Omarchy" title="Omarchy"> |
 
 ## Repository Structure
 
