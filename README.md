@@ -21,8 +21,6 @@ chezmoi add <path>
 chezmoi re-add ~/.config/nvim
 ```
 
-**Migration notes:** Run `chezmoi source-path` to confirm chezmoi points at this repo (remove any old `sourceDir` entry from `~/.config/chezmoi/chezmoi.toml` if migrating from an older setup).
-
 ## Layout
 
 **Legend:** <img src="https://cdn.simpleicons.org/linux/FCC624" width="16" height="16" alt="Linux" title="Linux"> Linux · <img src="https://cdn.simpleicons.org/apple/999999" width="16" height="16" alt="macOS" title="macOS"> macOS · <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows11/windows11-original.svg" width="16" height="16" alt="Windows" title="Windows"> Windows · <img src="assets/omarchy.svg" width="16" height="16" alt="Omarchy" title="Omarchy"> Omarchy
@@ -58,8 +56,13 @@ chezmoi re-add ~/.config/nvim
 
 ## Platform Detection
 
-No setup prompts or machine flags are needed: `home/.chezmoiignore` automatically detects the OS via `.chezmoi.os` and detects Omarchy by checking for `/usr/share/omarchy`. On a work or shared machine where you only want editor configs, apply a single target directly with `chezmoi apply ~/.config/nvim` (or `~/.ideavimrc`).
+OS and Omarchy are detected automatically with zero prompts. On a work or shared machine, apply just the single config you want using the commands above.
 
 ## Omarchy Plugins
 
-`platforms/omarchy/plugins.json` tracks installed third-party Omarchy plugins (git repository URLs pinned to HEAD commits, plus system-packaged symlinks like `superwhisper-panel` and `io.voxtype.settings`). Use `platforms/omarchy/sync-plugins.sh snapshot` to refresh the manifest or `platforms/omarchy/sync-plugins.sh install` to restore missing plugins.
+Third-party Omarchy plugins are tracked in a manifest rather than copied into git.
+
+```sh
+./platforms/omarchy/sync-plugins.sh snapshot  # update manifest from installed plugins
+./platforms/omarchy/sync-plugins.sh install   # restore missing plugins on a new machine
+```
