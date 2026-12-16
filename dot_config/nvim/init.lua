@@ -1,0 +1,6 @@
+require("options")
+require("autocmd")
+require("mappings")
+require("configs.lsp")
+require("configs.lazy")
+require("configs.fire")

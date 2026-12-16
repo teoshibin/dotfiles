@@ -1,0 +1,99 @@
+{
+  "purpose": "Installed Omarchy plugin inventory. Managed via scripts/sync-omarchy-plugins.sh.",
+  "plugins": [
+    {
+      "id": "bobbynicholas.omaland",
+      "type": "git",
+      "repository": "https://github.com/bobby-nicholas/omaland.git",
+      "revision": "6790543ce2227595c87fe67ad46247a90a8d8a0a"
+    },
+    {
+      "id": "gotar.omarchy-themes",
+      "type": "git",
+      "repository": "https://github.com/gotar/omarchy-themes.git",
+      "revision": "e443eea5e9d0860aee1f6b4bf4b5b868ea40a6fa"
+    },
+    {
+      "id": "harshith.system-monitor",
+      "type": "git",
+      "repository": "https://github.com/Harshith292002/omarchy-system-monitor.git",
+      "revision": "2cbbbcc5e97096380a9935de08e4ba8a8adb840e"
+    },
+    {
+      "id": "io.github.0x1ocean.server-mode",
+      "type": "git",
+      "repository": "https://github.com/0x1ocean/omarchy-server-mode.git",
+      "revision": "a9c2d8ca215451360f6a877696146ac940c3ae9e"
+    },
+    {
+      "id": "io.github.fluffet.display",
+      "type": "git",
+      "repository": "https://github.com/Fluffet/omarchy-advanced-displays.git",
+      "revision": "044b74e65859945358f35c67a79aea67de526131"
+    },
+    {
+      "id": "io.github.juancasanueva.plugin-manager",
+      "type": "git",
+      "repository": "https://github.com/juancasanueva/omarchy-plugin-manager",
+      "revision": "3123f7c55931c5aa9be8c044ffc53f74d32d96ab"
+    },
+    {
+      "id": "io.github.pjgeutjens.clockwork",
+      "type": "git",
+      "repository": "https://github.com/pjgeutjens/omarchy-clockwork",
+      "revision": "fbf8762126e65a61329c992f1058c2face1411b5"
+    },
+    {
+      "id": "io.github.qempexe.plume",
+      "type": "git",
+      "repository": "https://github.com/qempexe/omarchy-plume.git",
+      "revision": "20563d977ec6f99ea31e9f10e2a7e7f4d6949ec7"
+    },
+    {
+      "id": "io.github.saikomantisu.commandbar",
+      "type": "git",
+      "repository": "https://github.com/Saikomantisu/omarchy-commandbar.git",
+      "revision": "e751af78ce38ee176d6c7fc9d23631a3ad7d8e02"
+    },
+    {
+      "id": "io.github.sirjul1337.lock-explorer",
+      "type": "git",
+      "repository": "https://github.com/sirjul1337/omarchy-lock-explorer",
+      "revision": "830c1809c9ffb9d41ac5e9c8a7222bdd83b389ff"
+    },
+    {
+      "id": "io.github.smorshenniygus.omaconvert",
+      "type": "git",
+      "repository": "https://github.com/smorshenniygus/omaconvert.git",
+      "revision": "4eab5f2c7b43659fe68fc082d103739b943a8b98"
+    },
+    {
+      "id": "io.github.twiking.omasettings",
+      "type": "git",
+      "repository": "https://github.com/twiking/omasettings.git",
+      "revision": "dfadccb1e7350f7cfebc37c40d390c58883f26d2"
+    },
+    {
+      "id": "io.voxtype.settings",
+      "type": "symlink",
+      "target": "/usr/share/voxtype/omarchy-plugin/io.voxtype.settings"
+    },
+    {
+      "id": "superwhisper-panel",
+      "type": "symlink",
+      "target": "/opt/superwhisper/assets/omarchy-plugin/superwhisper-panel"
+    },
+    {
+      "id": "tornikegomareli.spaces",
+      "type": "git",
+      "repository": "https://github.com/tornikegomareli/omarchy-spaces.git",
+      "revision": "458852c88336722f61d8c67487bc03d4d3523893"
+    },
+    {
+      "id": "wian47.removable-drives",
+      "type": "git",
+      "repository": "https://github.com/Wian47/omarchy-removable-drives.git",
+      "revision": "f46384be00f030e67d6be10d5e60bf6a20a8001d"
+    }
+  ]
+}

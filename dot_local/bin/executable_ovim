@@ -1,0 +1,3 @@
+#!/bin/sh
+# Keep the Omarchy editor separate from the personal editor.
+exec env NVIM_APPNAME=ovim nvim "$@"

@@ -1,6 +1,0 @@
-require("options")
-require("autocmd")
-require("mappings")
-require("configs.lazy")
-require("configs.fire")
-vim.lsp.enable("kotlin_lsp")

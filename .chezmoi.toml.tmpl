@@ -1,0 +1,14 @@
+{{- $profile := promptChoiceOnce . "profile" "Profile" (list "personal" "work") "personal" -}}
+{{- $omarchyDesktop := false -}}
+{{- if and (eq .chezmoi.os "linux") (eq $profile "personal") -}}
+{{-   $omarchyDesktop = promptBoolOnce . "omarchyDesktop" "Enable Omarchy Linux desktop configs" false -}}
+{{- end -}}
+{{- $thinkpadDisplay := false -}}
+{{- if $omarchyDesktop -}}
+{{-   $thinkpadDisplay = promptBoolOnce . "thinkpadDisplay" "Enable ThinkPad display monitor config" false -}}
+{{- end -}}
+
+[data]
+    profile = {{ $profile | quote }}
+    omarchyDesktop = {{ $omarchyDesktop }}
+    thinkpadDisplay = {{ $thinkpadDisplay }}

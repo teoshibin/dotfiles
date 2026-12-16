@@ -1,0 +1,3 @@
+# Preferred terminal, with Foot available as a fallback.
+org.wezfurlong.wezterm.desktop
+foot.desktop
