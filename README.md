@@ -5,8 +5,8 @@ Cross-platform dotfiles managed with [chezmoi](https://www.chezmoi.io/) for Linu
 ## Common Commands
 
 ```sh
-# Initialize from this branch and preview changes
-chezmoi init --branch chezmoi <repo-url>
+# Initialize and preview changes
+chezmoi init <repo-url>
 chezmoi diff
 
 # Apply all managed files for the current platform
