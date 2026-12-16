@@ -27,10 +27,20 @@ shift
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --plugins-dir)
+      if [[ $# -lt 2 || -z "${2:-}" ]]; then
+        echo "Error: --plugins-dir requires a value" >&2
+        usage >&2
+        exit 1
+      fi
       PLUGINS_DIR="$2"
       shift 2
       ;;
     --inventory)
+      if [[ $# -lt 2 || -z "${2:-}" ]]; then
+        echo "Error: --inventory requires a value" >&2
+        usage >&2
+        exit 1
+      fi
       INVENTORY_FILE="$2"
       shift 2
       ;;
@@ -63,6 +73,8 @@ plugins_dir, inventory_file = sys.argv[1], sys.argv[2]
 plugins = []
 
 for name in sorted(os.listdir(plugins_dir)):
+    if name.startswith("."):
+        continue
     path = os.path.join(plugins_dir, name)
     if os.path.islink(path):
         plugins.append({
@@ -71,20 +83,30 @@ for name in sorted(os.listdir(plugins_dir)):
             "target": os.readlink(path),
         })
     elif os.path.isdir(os.path.join(path, ".git")):
-        url = subprocess.check_output(
+        url_proc = subprocess.run(
             ["git", "-C", path, "remote", "get-url", "origin"],
+            capture_output=True,
             text=True,
-        ).strip()
-        rev = subprocess.check_output(
+        )
+        if url_proc.returncode != 0 or not url_proc.stdout.strip():
+            print(f"warn (skipping, no origin remote): {name}", file=sys.stderr)
+            continue
+        rev_proc = subprocess.run(
             ["git", "-C", path, "rev-parse", "HEAD"],
+            capture_output=True,
             text=True,
-        ).strip()
+        )
+        if rev_proc.returncode != 0 or not rev_proc.stdout.strip():
+            print(f"warn (skipping, unreadable HEAD): {name}", file=sys.stderr)
+            continue
         plugins.append({
             "id": name,
             "type": "git",
-            "repository": url,
-            "revision": rev,
+            "repository": url_proc.stdout.strip(),
+            "revision": rev_proc.stdout.strip(),
         })
+    elif os.path.isdir(path):
+        print(f"warn (skipping non-git directory): {name}", file=sys.stderr)
 
 payload = {
     "purpose": "Installed Omarchy plugin inventory. Managed via platforms/omarchy/sync-plugins.sh.",
@@ -108,13 +130,17 @@ PY
     python3 - "$PLUGINS_DIR" "$INVENTORY_FILE" <<'PY'
 import json
 import os
+import shutil
 import subprocess
 import sys
+import tempfile
 
 plugins_dir, inventory_file = sys.argv[1], sys.argv[2]
 
 with open(inventory_file, "r", encoding="utf-8") as fh:
     data = json.load(fh)
+
+failures = 0
 
 for plugin in data.get("plugins", []):
     plugin_id = plugin["id"]
@@ -122,25 +148,74 @@ for plugin in data.get("plugins", []):
     plugin_type = plugin.get("type", "git")
 
     if os.path.lexists(dest):
-        print(f"skip (exists): {plugin_id}")
+        if plugin_type == "git":
+            pinned = plugin.get("revision")
+            if pinned and os.path.isdir(os.path.join(dest, ".git")):
+                rev_proc = subprocess.run(
+                    ["git", "-C", dest, "rev-parse", "HEAD"],
+                    capture_output=True,
+                    text=True,
+                )
+                if rev_proc.returncode == 0:
+                    current = rev_proc.stdout.strip()
+                    if current != pinned:
+                        print(
+                            f"warn (revision mismatch): {plugin_id} is at {current}, pinned {pinned}",
+                            file=sys.stderr,
+                        )
+                    else:
+                        print(f"skip (up-to-date): {plugin_id}")
+                else:
+                    print(f"warn (unreadable HEAD): {plugin_id}", file=sys.stderr)
+            else:
+                print(f"warn (exists, not a git repo): {plugin_id}", file=sys.stderr)
+        elif plugin_type == "symlink":
+            expected = plugin.get("target")
+            if os.path.islink(dest) and expected and os.readlink(dest) != expected:
+                print(
+                    f"warn (symlink mismatch): {plugin_id} -> {os.readlink(dest)} (expected {expected})",
+                    file=sys.stderr,
+                )
+            else:
+                print(f"skip (exists): {plugin_id}")
+        else:
+            print(f"skip (exists): {plugin_id}")
         continue
 
     if plugin_type == "symlink":
         target = plugin["target"]
         if os.path.exists(target):
-            os.symlink(target, dest)
-            print(f"linked: {plugin_id} -> {target}")
+            try:
+                os.symlink(target, dest)
+                print(f"linked: {plugin_id} -> {target}")
+            except OSError as exc:
+                print(f"error (symlink failed): {plugin_id}: {exc}", file=sys.stderr)
+                failures += 1
         else:
             print(f"warn (missing target): {plugin_id} -> {target}", file=sys.stderr)
     elif plugin_type == "git":
         repo = plugin["repository"]
         rev = plugin.get("revision")
-        print(f"clone: {plugin_id} ({repo})")
-        subprocess.check_call(["git", "clone", repo, dest])
-        if rev:
-            subprocess.check_call(["git", "-C", dest, "checkout", "--quiet", rev])
+        tmp_parent = tempfile.mkdtemp(prefix=f".{plugin_id}.tmp-", dir=plugins_dir)
+        tmp_repo = os.path.join(tmp_parent, plugin_id)
+        try:
+            print(f"clone: {plugin_id} ({repo})")
+            subprocess.run(["git", "clone", repo, tmp_repo], check=True)
+            if rev:
+                subprocess.run(["git", "-C", tmp_repo, "checkout", "--quiet", rev], check=True)
+            os.rename(tmp_repo, dest)
+        except (subprocess.CalledProcessError, OSError) as exc:
+            print(f"error (install failed): {plugin_id}: {exc}", file=sys.stderr)
+            failures += 1
+        finally:
+            if os.path.exists(tmp_parent):
+                shutil.rmtree(tmp_parent, ignore_errors=True)
     else:
         print(f"warn (unknown type {plugin_type}): {plugin_id}", file=sys.stderr)
+
+if failures:
+    print(f"Completed with {failures} failure(s)", file=sys.stderr)
+    sys.exit(1)
 PY
     ;;
 

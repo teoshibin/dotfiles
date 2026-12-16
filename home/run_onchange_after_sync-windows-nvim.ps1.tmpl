@@ -1,0 +1,19 @@
+# Sync Neovim config to $env:LOCALAPPDATA\nvim on Windows.
+# Re-runs automatically whenever any file under home/dot_config/nvim changes:
+{{- range (glob (joinPath .chezmoi.sourceDir "dot_config/nvim/**")) }}
+{{-   if eq (stat .).type "file" }}
+# {{ trimPrefix (printf "%s/" $.chezmoi.sourceDir) . }}: {{ include . | sha256sum }}
+{{-   end }}
+{{- end }}
+
+$ErrorActionPreference = "Stop"
+
+$src = Join-Path {{ .chezmoi.sourceDir | quote }} "dot_config\nvim"
+$dst = Join-Path $env:LOCALAPPDATA "nvim"
+
+New-Item -ItemType Directory -Force -Path $dst | Out-Null
+& robocopy $src $dst /MIR /NFL /NDL /NJH /NJS /NC /NS /NP
+if ($LASTEXITCODE -ge 8) {
+    throw "robocopy failed with exit code $LASTEXITCODE"
+}
+exit 0

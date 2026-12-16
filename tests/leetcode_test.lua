@@ -1,6 +1,6 @@
--- Run: nvim -l neovim/nvim/tests/leetcode_spec.lua
-local root = vim.fs.dirname(vim.fs.dirname(vim.fs.abspath(arg[0])))
-local leetcode = dofile(root .. "/lua/lib/leetcode.lua")
+-- Run: nvim -l tests/leetcode_test.lua
+local repo_root = vim.fs.dirname(vim.fs.dirname(vim.fs.abspath(arg[0])))
+local leetcode = dofile(repo_root .. "/home/dot_config/nvim/lua/lib/leetcode.lua")
 
 local failures = 0
 local function check(name, actual, expected)

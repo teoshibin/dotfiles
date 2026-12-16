@@ -12,12 +12,19 @@
 .local/share/applications
 .local/share/applications/org.wezfurlong.wezterm.desktop
 {{ end }}
-{{ if ne .chezmoi.os "darwin" }}
-.config/aerospace
-.config/aerospace/**
-{{ end }}
-{{ if ne .chezmoi.os "windows" }}
+{{ if eq .chezmoi.os "linux" }}
 .glzr
 .glzr/**
+{{ end }}
+{{ if ne .chezmoi.os "windows" }}
 .vsvimrc
+AppData
+AppData/**
+sync-windows-nvim.ps1
+{{ end }}
+{{ if eq .chezmoi.os "windows" }}
+.config/nvim
+.config/nvim/**
+.config/zed
+.config/zed/**
 {{ end }}

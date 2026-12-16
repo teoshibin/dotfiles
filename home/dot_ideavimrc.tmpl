@@ -156,8 +156,9 @@ nnoremap gP `[V`]
 
 " Switch Tabs
 {{- if eq .chezmoi.os "darwin" }}
-nmap ˙ <Action>(PreviousTab) "<M-h>
-nmap ¬ <Action>(NextTab) "<M-l>
+" <M-h> / <M-l>
+nmap ˙ <Action>(PreviousTab)
+nmap ¬ <Action>(NextTab)
 {{- else }}
 nmap <S-h> <Action>(PreviousTab)
 nmap <S-l> <Action>(NextTab)

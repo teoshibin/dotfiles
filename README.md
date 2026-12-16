@@ -15,9 +15,13 @@ chezmoi apply
 # Apply a single target (e.g. only Neovim)
 chezmoi apply ~/.config/nvim
 
-# Capture live edits back into the source tree
+# Edit templates (e.g. ~/.ideavimrc), add new files, or capture live edits
+chezmoi edit ~/.ideavimrc
+chezmoi add <path>
 chezmoi re-add ~/.config/nvim
 ```
+
+**Migration notes:** Run `chezmoi source-path` to confirm chezmoi points at this repo (remove any old `sourceDir` entry from `~/.config/chezmoi/chezmoi.toml` if migrating from an older setup).
 
 ## Layout
 
@@ -25,14 +29,13 @@ chezmoi re-add ~/.config/nvim
 
 | Source Path | Target Path | Platforms |
 |---|---|---|
-| home/dot_config/nvim/ | ~/.config/nvim/ | <img src="https://cdn.simpleicons.org/linux/FCC624" width="16" height="16" alt="Linux" title="Linux">&nbsp;<img src="https://cdn.simpleicons.org/apple/999999" width="16" height="16" alt="macOS" title="macOS">&nbsp;<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows11/windows11-original.svg" width="16" height="16" alt="Windows" title="Windows"> |
+| home/dot_config/nvim/ | ~/.config/nvim/ (%LOCALAPPDATA%\nvim\ on Windows) | <img src="https://cdn.simpleicons.org/linux/FCC624" width="16" height="16" alt="Linux" title="Linux">&nbsp;<img src="https://cdn.simpleicons.org/apple/999999" width="16" height="16" alt="macOS" title="macOS">&nbsp;<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows11/windows11-original.svg" width="16" height="16" alt="Windows" title="Windows"> |
 | home/dot_ideavimrc.tmpl | ~/.ideavimrc | <img src="https://cdn.simpleicons.org/linux/FCC624" width="16" height="16" alt="Linux" title="Linux">&nbsp;<img src="https://cdn.simpleicons.org/apple/999999" width="16" height="16" alt="macOS" title="macOS">&nbsp;<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows11/windows11-original.svg" width="16" height="16" alt="Windows" title="Windows"> |
 | home/dot_vsvimrc | ~/.vsvimrc | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows11/windows11-original.svg" width="16" height="16" alt="Windows" title="Windows"> |
 | home/dot_config/wezterm/ | ~/.config/wezterm/ | <img src="https://cdn.simpleicons.org/linux/FCC624" width="16" height="16" alt="Linux" title="Linux">&nbsp;<img src="https://cdn.simpleicons.org/apple/999999" width="16" height="16" alt="macOS" title="macOS">&nbsp;<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows11/windows11-original.svg" width="16" height="16" alt="Windows" title="Windows"> |
 | home/dot_config/starship.toml | ~/.config/starship.toml | <img src="https://cdn.simpleicons.org/linux/FCC624" width="16" height="16" alt="Linux" title="Linux">&nbsp;<img src="https://cdn.simpleicons.org/apple/999999" width="16" height="16" alt="macOS" title="macOS">&nbsp;<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows11/windows11-original.svg" width="16" height="16" alt="Windows" title="Windows"> |
-| home/dot_config/zed/ | ~/.config/zed/ | <img src="https://cdn.simpleicons.org/linux/FCC624" width="16" height="16" alt="Linux" title="Linux">&nbsp;<img src="https://cdn.simpleicons.org/apple/999999" width="16" height="16" alt="macOS" title="macOS">&nbsp;<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows11/windows11-original.svg" width="16" height="16" alt="Windows" title="Windows"> |
-| home/dot_config/aerospace/ | ~/.config/aerospace/ | <img src="https://cdn.simpleicons.org/apple/999999" width="16" height="16" alt="macOS" title="macOS"> |
-| home/dot_glzr/ | ~/.glzr/ | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows11/windows11-original.svg" width="16" height="16" alt="Windows" title="Windows"> |
+| home/dot_config/zed/ | ~/.config/zed/ (%APPDATA%\Zed\ on Windows) | <img src="https://cdn.simpleicons.org/linux/FCC624" width="16" height="16" alt="Linux" title="Linux">&nbsp;<img src="https://cdn.simpleicons.org/apple/999999" width="16" height="16" alt="macOS" title="macOS">&nbsp;<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows11/windows11-original.svg" width="16" height="16" alt="Windows" title="Windows"> |
+| home/dot_glzr/ | ~/.glzr/ | <img src="https://cdn.simpleicons.org/apple/999999" width="16" height="16" alt="macOS" title="macOS">&nbsp;<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows11/windows11-original.svg" width="16" height="16" alt="Windows" title="Windows"> |
 | home/dot_config/hypr/ | ~/.config/hypr/ | <img src="https://cdn.simpleicons.org/linux/FCC624" width="16" height="16" alt="Linux" title="Linux">&nbsp;<img src="assets/omarchy.svg" width="16" height="16" alt="Omarchy" title="Omarchy"> |
 | home/dot_config/omarchy/ | ~/.config/omarchy/ | <img src="https://cdn.simpleicons.org/linux/FCC624" width="16" height="16" alt="Linux" title="Linux">&nbsp;<img src="assets/omarchy.svg" width="16" height="16" alt="Omarchy" title="Omarchy"> |
 | home/dot_config/xdg-terminals.list | ~/.config/xdg-terminals.list | <img src="https://cdn.simpleicons.org/linux/FCC624" width="16" height="16" alt="Linux" title="Linux">&nbsp;<img src="assets/omarchy.svg" width="16" height="16" alt="Omarchy" title="Omarchy"> |
@@ -44,10 +47,10 @@ chezmoi re-add ~/.config/nvim
 ```text
 .
 ├── .chezmoiroot  Points chezmoi at home/ as the source root
-├── home/         Managed dotfiles deployed to ~ (dot_config, dot_glzr, dot_local, ideavimrc, vsvimrc)
+├── home/         Managed dotfiles deployed to ~ (dot_config, dot_glzr, dot_local, AppData, ideavimrc, vsvimrc)
 ├── platforms/    Platform-specific manifests and helper scripts (omarchy/)
 ├── archive/      Retired configs kept for reference, never applied
-├── tests/        Headless Lua test suite (nvim_test.lua, wezterm_test.lua)
+├── tests/        Headless Lua test suite (nvim_test.lua, wezterm_test.lua, leetcode_test.lua)
 ├── assets/       README assets
 └── README.md     Repository documentation
 ```
@@ -58,4 +61,4 @@ No setup prompts or machine flags are needed: `home/.chezmoiignore` automaticall
 
 ## Omarchy Plugins
 
-`platforms/omarchy/plugins.json` tracks installed third-party Omarchy plugins (git repository URLs pinned to HEAD commits, plus system-packaged symlinks like `superwhisper-panel` and `io.voxtype.settings`). It is a reference manifest and is not deployed by chezmoi.
+`platforms/omarchy/plugins.json` tracks installed third-party Omarchy plugins (git repository URLs pinned to HEAD commits, plus system-packaged symlinks like `superwhisper-panel` and `io.voxtype.settings`). Use `platforms/omarchy/sync-plugins.sh snapshot` to refresh the manifest or `platforms/omarchy/sync-plugins.sh install` to restore missing plugins.
