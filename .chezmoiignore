@@ -1,12 +1,8 @@
-{{- $profile := "personal" -}}
-{{- if hasKey . "profile" -}}
-{{-   $profile = .profile -}}
-{{- end -}}
-{{- $isWork := eq $profile "work" -}}
-{{- $omarchyDesktop := and (eq .chezmoi.os "linux") (not $isWork) (hasKey . "omarchyDesktop") .omarchyDesktop -}}
-{{- $thinkpadDisplay := and $omarchyDesktop (hasKey . "thinkpadDisplay") .thinkpadDisplay -}}
+{{- $omarchy := and (eq .chezmoi.os "linux") (not (empty (stat "/usr/share/omarchy"))) -}}
 README.md
 .gitignore
+assets
+assets/**
 tests
 tests/**
 archive
@@ -15,18 +11,7 @@ inventory
 inventory/**
 scripts
 scripts/**
-{{ if $isWork }}
-.config/wezterm
-.config/wezterm/**
-.config/starship.toml
-.config/zed
-.config/zed/**
-.config/aerospace
-.config/aerospace/**
-.glzr
-.glzr/**
-{{ end }}
-{{ if not $omarchyDesktop }}
+{{ if not $omarchy }}
 .config/hypr
 .config/hypr/**
 .config/omarchy
@@ -38,9 +23,6 @@ scripts/**
 .local/share
 .local/share/applications
 .local/share/applications/org.wezfurlong.wezterm.desktop
-{{ end }}
-{{ if not $thinkpadDisplay }}
-.config/hypr/monitors.lua
 {{ end }}
 {{ if ne .chezmoi.os "darwin" }}
 .config/aerospace
