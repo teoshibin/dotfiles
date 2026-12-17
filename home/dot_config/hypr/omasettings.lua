@@ -18,7 +18,3 @@ hl.config({
     gaps_out = 4,
   },
 })
-
-
--- Applications bound to a workspace, from the Workspaces page.
-o.window("firefox", { workspace = "10 silent" })
