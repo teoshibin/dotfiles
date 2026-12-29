@@ -155,3 +155,6 @@ end)
 if o.dictation_installed and o.dictation_installed() then
   o.bind_hold("F9", "Start dictation (push-to-talk)", "omarchy-dictation start", "Stop dictation (push-to-talk)", "omarchy-dictation stop")
 end
+
+-- Toggle the Plan board pop-up (shows over everything; same key hides it).
+o.bind("SUPER + P", "Plan board", "~/Projects/personal/orca-skills/skills/plan-work-lanes/plan-popup")
