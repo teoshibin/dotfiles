@@ -27,8 +27,19 @@ return {
             "bash",
             "html",
             "python","java", "kotlin",
-            "cpp"
+            "cpp", "rust"
         }
+
+        vim.api.nvim_create_autocmd("FileType", {
+            group = vim.api.nvim_create_augroup("user-treesitter-highlight", { clear = true }),
+            callback = function(event)
+                local lang = vim.treesitter.language.get_lang(event.match)
+                if vim.tbl_contains(languages, lang) then
+                    -- Fails harmlessly while the parser is still being installed.
+                    pcall(vim.treesitter.start, event.buf, lang)
+                end
+            end,
+        })
 
         vim.api.nvim_create_autocmd("UIEnter", {
             once = true,

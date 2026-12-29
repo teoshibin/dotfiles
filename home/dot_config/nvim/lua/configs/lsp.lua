@@ -20,6 +20,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
         bind("n", "<leader>r", vim.lsp.buf.rename, "LSP rename")
         bind({ "n", "v" }, "<leader>a", vim.lsp.buf.code_action, "LSP code action")
         bind("n", "<A-CR>", vim.lsp.buf.code_action, "LSP code action")
+        bind({ "n", "x" }, "<leader>f", vim.lsp.buf.format, "LSP format buffer or selection")
         bind("n", "<leader>E", vim.diagnostic.open_float, "Show line diagnostics")
     end,
 })

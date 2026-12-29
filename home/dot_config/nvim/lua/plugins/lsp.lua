@@ -5,10 +5,12 @@ return {
         "neovim/nvim-lspconfig",
     },
     opts = {
-        automatic_enable = { exclude = { "kotlin_lsp" } },
+        automatic_enable = { exclude = { "kotlin_lsp", "rust_analyzer" } },
         ensure_installed = {
             "lua_ls",
             "kotlin_lsp",
+            "ty",
+            "ruff",
         },
     },
     config = function(_, opts)
