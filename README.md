@@ -49,6 +49,7 @@ chezmoi re-add ~/.config/nvim
 ├── home/         Managed dotfiles deployed to ~ (dot_config, dot_glzr, dot_local, AppData, ideavimrc, vsvimrc)
 ├── platforms/    Platform-specific manifests and helper scripts (omarchy/)
 ├── archive/      Retired configs kept for reference, never applied
+├── docs/         Setup guides
 ├── tests/        Headless Lua test suite (nvim_test.lua, wezterm_test.lua, leetcode_test.lua)
 ├── assets/       README assets
 └── README.md     Repository documentation
@@ -57,6 +58,10 @@ chezmoi re-add ~/.config/nvim
 ## Platform Detection
 
 OS and Omarchy are detected automatically with zero prompts. On a work or shared machine, apply just the single config you want using the commands above.
+
+## Programming Languages
+
+See [Programming Languages](docs/programming-languages.md) to set up Python, Rust and Kotlin on a new machine.
 
 ## Omarchy Plugins
 
