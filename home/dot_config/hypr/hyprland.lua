@@ -33,3 +33,6 @@ require("hypr.omasettings")
 
 -- Load personal window and workspace rules.
 require("hypr.windows")
+
+-- Switch the laptop screen between 120 Hz and 60 Hz by power source.
+require("hypr.refresh-rate")
