@@ -3,6 +3,8 @@
 -- Only the running session changes; the rate saved in monitors.lua stays. A rate
 -- picked in the Display panel lasts until the charger is next plugged or unplugged.
 
+-- Only this laptop's screen, so other computers using these dotfiles are left alone.
+local SCREEN = "Samsung Display Corp. ATNA40HQ02-0"
 local CHARGER_FILE = "/sys/class/power_supply/AC/online"
 local PLUGGED_RATE = 120
 local BATTERY_RATE = 60
@@ -25,9 +27,9 @@ end
 
 local function set_rate(rate)
   for _, monitor in ipairs(hl.get_monitors()) do
-    if monitor.name:match("^eDP") and not monitor.is_mirror then
+    if monitor.description == SCREEN and not monitor.is_mirror then
       hl.monitor({
-        output = "desc:" .. monitor.description,
+        output = "desc:" .. SCREEN,
         mode = string.format("%dx%d@%d", monitor.width, monitor.height, rate),
         position = string.format("%dx%d", monitor.x, monitor.y),
         scale = monitor.scale,
