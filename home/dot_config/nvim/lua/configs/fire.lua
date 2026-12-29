@@ -51,7 +51,8 @@ if vim.g.started_by_firenvim == true then
         localSettings = {
             [".*?leetcode.com.*"] = {
                 takeover = "always",
-                cmdline = "firenvim",
+                -- Firenvim's own message box grows over the code.
+                cmdline = "neovim",
                 filename = firenvim_kotlin_dir .. "/leetcode_{pathname%100}_{timestamp%32}.kt",
             },
             [".*"] = {
@@ -64,19 +65,56 @@ if vim.g.started_by_firenvim == true then
     api.nvim_set_keymap( "n", "<Esc><Esc>", "<Cmd>call firenvim#focus_page()<CR>", {})
     api.nvim_set_keymap( "n", "<C-z>", "<Cmd>call firenvim#hide_frame()<CR>", {})
 
-    vim.api.nvim_create_autocmd({'TextChanged', 'TextChangedI'}, {
-        nested = true,
+    -- The page keeps its own copy of the code, so a save does not need to wait
+    -- until the disk confirms it.
+    vim.o.fsync = false
+
+    -- Every save also replaces all the code in the page editor, so save once
+    -- after a short pause in typing, not on every key.
+    local autosave_delay_ms = 300
+    local autosave_timer = assert(vim.uv.new_timer())
+    local unsaved_buf
+
+    local function autosave()
+        autosave_timer:stop()
+        local buf = unsaved_buf
+        unsaved_buf = nil
+        if buf and api.nvim_buf_is_valid(buf) and vim.bo[buf].modified then
+            api.nvim_buf_call(buf, function() vim.cmd("silent write") end)
+        end
+    end
+
+    api.nvim_create_autocmd({ "TextChanged", "TextChangedI" }, {
         callback = function(args)
             -- Only autosave real file buffers; Telescope prompts and other
             -- special buffers (buftype set) cannot be written.
             local bo = vim.bo[args.buf]
             if bo.buftype == "" and bo.modifiable and api.nvim_buf_get_name(args.buf) ~= "" then
-                vim.cmd("silent write")
+                unsaved_buf = args.buf
+                autosave_timer:start(autosave_delay_ms, 0, vim.schedule_wrap(autosave))
             end
         end,
     })
-    vim.api.nvim_create_autocmd({'BufEnter'}, {
-        pattern = "leetcode.com_*.txt",
-        command = "set filetype=kotlin"
+    -- Save at once when the pause may never come. `nested` lets Firenvim see the
+    -- save and update the page.
+    api.nvim_create_autocmd({ "InsertLeave", "CmdlineEnter", "BufLeave", "FocusLost" }, {
+        nested = true,
+        callback = autosave,
+    })
+
+    -- Show messages in one line at the bottom. A longer message is cut and ends
+    -- with [+N]; :messages shows all of it. This is experimental in Neovim
+    -- 0.12, so other versions keep the normal messages.
+    vim.o.cmdheight = 1
+    -- Neovim ignores this until the browser is connected, so wait for UIEnter.
+    api.nvim_create_autocmd("UIEnter", {
+        once = true,
+        callback = function()
+            local has_ui2, ui2 = pcall(require, "vim._core.ui2")
+            if has_ui2 then
+                -- A fraction of the window height, rounded up, so always one line.
+                ui2.enable({ msg = { cmd = { height = 0.001 } } })
+            end
+        end,
     })
 end
