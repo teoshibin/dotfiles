@@ -36,8 +36,8 @@ return {
         -- (Default) Only show the documentation popup when manually triggered
         completion = { documentation = { auto_show = false } },
 
-        -- Show a function's parameters while typing its arguments
-        signature = { enabled = true },
+        -- Show a function's parameters while typing its arguments, also on a new line inside the call
+        signature = { enabled = true, trigger = { show_on_insert = true } },
 
         -- Default list of enabled providers defined so that you can extend it
         -- elsewhere in your config, without redefining it, due to `opts_extend`
