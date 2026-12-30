@@ -21,7 +21,18 @@ local function short_message(diagnostic)
 end
 
 -- Show errors and warnings short at the end of their line. <leader>E shows the full text.
-vim.diagnostic.config({ virtual_text = { format = short_message } })
+vim.diagnostic.config({
+    virtual_text = { format = short_message },
+    -- The same symbols as in the status line
+    signs = {
+        text = {
+            [vim.diagnostic.severity.ERROR] = "󰅚",
+            [vim.diagnostic.severity.WARN] = "󰀪",
+            [vim.diagnostic.severity.INFO] = "󰋽",
+            [vim.diagnostic.severity.HINT] = "󰌶",
+        },
+    },
+})
 
 -- Keep language-server mappings local to buffers with an attached LSP.
 vim.api.nvim_create_autocmd("LspAttach", {
