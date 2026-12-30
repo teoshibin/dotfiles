@@ -1,6 +1,7 @@
 require("options")
 require("autocmd")
 require("mappings")
+require("configs.diagnostic")
 require("configs.lsp")
 require("configs.lazy")
 require("configs.fire")
