@@ -1,7 +1,15 @@
 return {
     "nvim-telescope/telescope.nvim",
     tag = "v0.1.9",
-    dependencies = { "nvim-lua/plenary.nvim" },
+    dependencies = { "nvim-lua/plenary.nvim", "nvim-telescope/telescope-ui-select.nvim" },
+    init = function()
+        -- Load Telescope the first time Neovim asks to pick from a list, such as LSP code actions.
+        -- The ui-select extension then puts its own picker here.
+        vim.ui.select = function(...)
+            require("lazy").load({ plugins = { "telescope.nvim" } })
+            vim.ui.select(...)
+        end
+    end,
     opts = function()
         local action_state = require("telescope.actions.state")
         local state = require("telescope.state")
@@ -49,8 +57,16 @@ return {
                     },
                 },
             },
+            extensions = {
+                ["ui-select"] = { require("telescope.themes").get_cursor() },
+            },
         }
-end,
+    end,
+    config = function(_, opts)
+        local telescope = require("telescope")
+        telescope.setup(opts)
+        telescope.load_extension("ui-select")
+    end,
     keys = {
         { "<leader>sf", "<cmd>Telescope find_files<cr>", desc = "Telescope find files" },
         { "<leader>sw", "<cmd>Telescope live_grep<cr>",  desc = "Telescope live grep" },

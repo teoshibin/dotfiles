@@ -1,3 +1,12 @@
+-- Show the first line of each error and warning at the end of its code line. <leader>E shows the full text.
+vim.diagnostic.config({
+    virtual_text = {
+        format = function(diagnostic)
+            return diagnostic.message:match("^[^\n]*")
+        end,
+    },
+})
+
 -- Keep language-server mappings local to buffers with an attached LSP.
 vim.api.nvim_create_autocmd("LspAttach", {
     group = vim.api.nvim_create_augroup("user-lsp-mappings", { clear = true }),
