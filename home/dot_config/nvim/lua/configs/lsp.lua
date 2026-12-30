@@ -1,11 +1,6 @@
 -- The first line of a message, cut to fit after the code.
 local function short_message(diagnostic)
     local bufnr = diagnostic.bufnr
-    -- Ruff and ty both report an undefined name in Python. Show only the one from ty.
-    if diagnostic.code == "F821" and #vim.lsp.get_clients({ bufnr = bufnr, name = "ty" }) > 0 then
-        return nil
-    end
-
     local message = diagnostic.message:match("^[^\n]*")
     local win = vim.fn.bufwinid(bufnr)
     if win == -1 then
@@ -20,9 +15,30 @@ local function short_message(diagnostic)
     return message
 end
 
+-- Only show the most severe message of each line, whichever language server it comes from.
+-- Adapted from :h diagnostic-handlers-example. Signs, <leader>E and Trouble still have all of them.
+local virtual_text = vim.diagnostic.handlers.virtual_text
+local merged = vim.api.nvim_create_namespace("user-most-severe")
+local function show_most_severe(_, bufnr)
+    virtual_text.hide(merged, bufnr)
+    if not vim.api.nvim_buf_is_loaded(bufnr) then
+        return
+    end
+    local most_severe = {}
+    for _, diagnostic in ipairs(vim.diagnostic.get(bufnr, { enabled = true })) do
+        local current = most_severe[diagnostic.lnum]
+        if not current or diagnostic.severity < current.severity then
+            most_severe[diagnostic.lnum] = diagnostic
+        end
+    end
+    virtual_text.show(merged, bufnr, vim.tbl_values(most_severe), vim.diagnostic.config())
+end
+vim.diagnostic.handlers.virtual_text = { show = show_most_severe, hide = show_most_severe }
+
 -- Show errors and warnings short at the end of their line. <leader>E shows the full text.
 vim.diagnostic.config({
     virtual_text = { format = short_message },
+    severity_sort = true, -- the most severe symbol in the gutter, and first in <leader>E
     -- The same symbols as in the status line
     signs = {
         text = {
