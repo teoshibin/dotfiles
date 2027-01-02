@@ -56,14 +56,12 @@ hl.config({
 -- hl.gesture({ fingers = 3, direction = "left", action = function() hl.dispatch(hl.dsp.focus({ direction = "l" })) end })
 -- hl.gesture({ fingers = 3, direction = "right", action = function() hl.dispatch(hl.dsp.focus({ direction = "r" })) end })
 
+-- Chinese is typed with Fcitx, so one US layout is enough. Empty options keep
+-- Caps Lock a normal Caps Lock, without the Compose key.
 hl.config({
   input = {
-    kb_layout = "us,cn,cn",
-  },
-})
-
-hl.config({
-  input = {
-    kb_variant = ",,altgr-pinyin",
+    kb_layout = "us",
+    kb_variant = "",
+    kb_options = "",
   },
 })
